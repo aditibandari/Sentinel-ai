@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { width: 280px; font-family: -apple-system, "Segoe UI", Arial, sans-serif; padding: 14px; }
+  h3 { margin: 0 0 8px 0; font-size: 14px; color: #1f2f7a; }
+  p { font-size: 11px; color: #555; line-height: 1.4; margin: 0 0 10px 0; }
+  select, input { width: 100%; padding: 6px; margin-bottom: 8px; box-sizing: border-box; font-size: 12px; }
+  button { width: 100%; padding: 8px; background: #1f2f7a; color: white; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  #status { font-size: 11px; margin-top: 8px; color: #2e7d32; }
+  .slm-status { font-size: 11px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #ddd; color: #555; }
+</style>
+</head>
+<body>
+  <h3>Local AI Privacy Firewall</h3>
+  <p>Optional: add your own API key to enable "Analyze with AI (cloud)" for ambiguous cases. Off by default — everything else stays fully local. Your key is stored only on this device.</p>
+  <select id="provider">
+    <option value="openai">OpenAI</option>
+    <option value="anthropic">Anthropic</option>
+  </select>
+  <input type="password" id="apikey" placeholder="Paste your API key">
+  <button id="save">Save Key</button>
+  <div id="status"></div>
+  <div class="slm-status">Local AI model (in-browser, no key needed) loads automatically the first time you use "Deep Scan" on any page.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

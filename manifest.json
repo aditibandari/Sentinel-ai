@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Local AI Privacy Firewall",
+  "version": "2.0",
+  "description": "Warns you before you paste or type sensitive data into AI chat tools. Local algorithmic + local AI detection, with an optional cloud layer you control.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://huggingface.co/*",
+    "https://cdn-lfs.huggingface.co/*",
+    "https://cdn.jsdelivr.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["all.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["transformers.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
